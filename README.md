@@ -10,11 +10,15 @@ Independent patches for **Timey — Bus & Train Timetables**, compatible with Mo
 
 ## Supported app
 
-| App | Supported version | Input |
-|---|---|---|
-| Timey | 4.4.3, version code 357 | ARM64-v8a XAPK |
+<!-- PATCHES_START -->
+> **[v0.3.1](https://github.com/CtrlasAltas/Timey-Bus-Train-Timetables/releases/tag/v0.3.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-Package: `com.ntacticsoftware.rigapublictransport`. Other versions are not supported.
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | <img src=".github/assets/timey-app-icon.png" width="24" height="24" align="absmiddle" alt=""> [**Timey**](PATCHES.md#timey-comntacticsoftwarerigapublictransport) | 2 | `4.4.3` | [`com.ntacticsoftware.rigapublictransport`](https://play.google.com/store/apps/details?id=com.ntacticsoftware.rigapublictransport) |
+<!-- PATCHES_END -->
+
+Supported input: **Timey 4.4.3 (version code 357), ARM64-v8a XAPK**. Other versions are not supported.
 
 ## Patches
 
@@ -47,6 +51,7 @@ The published binary is the exact approved MPP, not a separately rebuilt candida
 ## Development
 
 - Requires Java 21 and Python 3; `python3 scripts/build.py` downloads SHA-256-pinned public dependencies and produces a candidate MPP plus a catalog in `build-output/`.
+- Regenerate the patch documentation and its package-specific original app icon from the catalog with `python3 .github/scripts/generate_patches_readme.py CtrlasAltas/Timey-Bus-Train-Timetables main`.
 - Run `node test_map.js` with `@napi-rs/canvas@0.1.100` installed for marker-art and map-adapter tests. Test original-app compatibility using your own XAPK and Morphe; do not commit an APK or private signing key.
 - GitHub Actions builds candidates on dev and pull requests. The release workflow checks a rebuilt candidate catalog against the actual approved MPP and the approval's source digest before publishing the exact approved artifact. It will not overwrite an existing version.
 - [release/approved.json](release/approved.json) records the artifact and source hashes for the tested release. For a new release, version the source, build and device-test the candidate, then regenerate the patch catalog and bundle metadata, stage a new approved artifact/checksum/notes, and push the approval to main. The release workflow runs automatically for new approvals.
