@@ -1,5 +1,7 @@
 # Aevryn Timey Patches
 
+<img src=".github/assets/timey-app-icon.png" alt="Original Timey app icon" width="88" align="right">
+
 Independent patches for **Timey — Bus & Train Timetables**, compatible with Morphe. No modified APK is distributed.
 
 <a href="https://morphe.software/add-source?github=CtrlasAltas/Timey-Bus-Train-Timetables&amp;name=Aevryn%20Timey%20Patches&amp;app=com.ntacticsoftware.rigapublictransport">
@@ -52,5 +54,7 @@ The published binary is the exact approved MPP, not a separately rebuilt candida
 ## License and credits
 
 The patch project is GPL-3.0; see [LICENSE](LICENSE). The Morphe template notice and the original template catalog generator copyright are retained. The bundled MapLibre distribution is under its BSD license; see [MAPLIBRE-LICENSE.txt](map-assets/MAPLIBRE-LICENSE.txt). Map credits include OpenFreeMap, OpenMapTiles and OpenStreetMap.
+
+The original Timey app icon is displayed only to identify the supported application. It belongs to its respective rights holder and is not covered by the patch project's GPL license.
 
 Aevryn Timey Patches is independent and is not affiliated with Timey, Morphe, OpenFreeMap or the transport operators.
