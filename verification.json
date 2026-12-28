@@ -48,7 +48,7 @@
   "removed_stop_fallback": "no patch entry, source, runtime class, endpoint, or bundled map asset related to removed fallback",
   "js_adapter_tests": "passed, real Canvas2D marker rasterization, map engine mock callbacks, cache limit, icon fallback, theme rebuild",
   "device_test_alpha3": "user reported fully working",
-  "device_test_0.3.1": "Maintainer confirmed everything working on Android after installing this exact release; independent device access was not available during the build.",
+  "device_test_0.3.1": "Maintainer confirmed everything working on Android after installing this exact release; the reported working configuration also included a separate PairIP-related patch from Doom's Morphe Patches v1.25.0. Standalone operation on a physical device without that additional patch has not been confirmed. Independent device access was not available during the build.",
   "webgl_render_test": "not run; local Chromium executable missing",
   "build_warnings": "deprecated Android method overrides and D8 missing java.lang.Object library superclass warning; successful compile",
   "notes": "APK output is unsigned, not distributed. No license verification patch or third-party Morphe patches included."
