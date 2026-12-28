@@ -44,6 +44,8 @@ This hash identifies the exact XAPK used for the v0.3.1 validation. APKPure is a
 
 No third-party patch code, license-check bypass, premium unlock, original APK or private signing key is included. Original application authorization is unchanged; modified or re-signed apps can be rejected by the original app's integrity checks.
 
+**Device-test compatibility note:** The maintainer reported that the working configuration also used a separate PairIP-related patch from Doom's Morphe Patches v1.25.0. Our two patches were verified to build and rebuild the supported APK, but their standalone operation on a physical device without the additional third-party patch has not been confirmed. That third-party patch is not included, maintained, or verified by this project.
+
 ## Maps
 
 OpenFreeMap provides public map tiles using OpenStreetMap data and OpenMapTiles. See [OpenFreeMap](https://openfreemap.org/) and [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/). WebView/WebGL and internet access are required. No Google Cloud account or map billing key is used by this replacement view. Timey still provides the live transport, stop, timetable and route data; address lookup and routing outside the embedded view remain Timey's existing services. The original separate Google watermark may still be visible.
