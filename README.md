@@ -31,8 +31,16 @@ Supported input: **Timey 4.4.3 (version code 357), ARM64-v8a XAPK**. Other versi
 
 1. Install Morphe Manager from [morphe.software](https://morphe.software/).
 2. Add this repository as a remote source using the button above, or paste its GitHub URL in Morphe's **Sources** page. Alternatively, download the MPP from [Releases](https://github.com/CtrlasAltas/Timey-Bus-Train-Timetables/releases).
-3. Supply your own original matching Timey 4.4.3 ARM64 XAPK and choose the desired patches. Both are enabled by default.
+3. Download the [original Timey app from APKPure](https://apkpure.net/timey-bus-train-timetables/com.ntacticsoftware.rigapublictransport). Select **4.4.3, version code 357, ARM64-v8a XAPK** (not a newer version). Use the untouched XAPK as input in Morphe and choose the desired patches. Both are enabled by default.
 4. Back up favorites/settings and retain your own signing key for future updates.
+
+**Tested original XAPK:** 102.6 MB, SHA-256:
+
+```text
+99094e47454dea22cdceba18fad5418b52ac45ee3e042da702e21abd28157583
+```
+
+This hash identifies the exact XAPK used for the v0.3.1 validation. APKPure is a third-party download source; we do not host the original app. If its listing changes, select the supported version and check the file hash before proceeding. The original app does not need to be installed before patching.
 
 No third-party patch code, license-check bypass, premium unlock, original APK or private signing key is included. Original application authorization is unchanged; modified or re-signed apps can be rejected by the original app's integrity checks.
 
