@@ -25,7 +25,7 @@ jobs:
       - run: |
           npm install --prefix .build-deps/node --no-save --ignore-scripts @napi-rs/canvas@0.1.100
           NODE_PATH="$PWD/.build-deps/node/node_modules" node test_map.js
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: timey-candidate
           path: |
