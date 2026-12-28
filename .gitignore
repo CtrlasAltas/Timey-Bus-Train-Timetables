@@ -132,3 +132,19 @@ node_modules/
 # Ignore IDEA files
 .idea/
 local.properties
+
+# Aevryn build outputs / private test material
+.build-deps/
+direct-build/
+build-output/
+*.xapk
+*.apkm
+*.aab
+*.jks
+*.keystore
+*.key
+!release/patches-*.mpp
+
+# Python bytecode
+__pycache__/
+*.pyc

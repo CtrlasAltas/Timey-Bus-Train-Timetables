@@ -1,95 +1,61 @@
 name: Release
 
+# Publish only an explicitly approved MPP. A push of a new approval to main starts
+# the first release automatically; manual dispatch can retry or publish it later.
 on:
-  workflow_dispatch:
   push:
+    branches: [main]
+    paths: ['release/approved.json']
+  workflow_dispatch:
+
+concurrency:
+  group: aevryn-release
+  cancel-in-progress: false
 
 jobs:
   release:
-    name: Release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-      packages: write
-      id-token: write
-      attestations: write
-    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-
       - name: Setup Java
         uses: actions/setup-java@v6
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '21'
-
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 'lts/*'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm install
-
-      # Semantic release runs its own Gradle build command.
-      # Only dev and main branch will generate a release as specified by .releaserc
-      - name: Release
-        uses: cycjimmy/semantic-release-action@v8
-        id: release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
-
-      - name: Attest
-        if: steps.release.outputs.new_release_published == 'true'
-        uses: actions/attest-build-provenance@v4
-        with:
-          subject-name: 'Morphe Patches ${{ steps.release.outputs.new_release_git_tag }}'
-          subject-path: patches/build/libs/patches-*.mpp
-
-      # Always verify compilation when semantic-release did not publish a release.
-      # This covers non-main/dev branches, chore commits, docs commits, etc.
-      - name: Verify project compiles
-        if: steps.release.outputs.new_release_published != 'true'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid clean --no-daemon
-
-  # Keeps dev in sync with every change to main, with or without a release.
-  # This must run after the release job, because release commits do not trigger workflows.
-  backmerge:
-    name: Back merge main to dev
-    needs: release
-    # Runs even if the release failed, so the branches stay in sync.
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          # The latest main, including any release commits.
-          ref: main
-          fetch-depth: 0
-
-      - name: Back merge main to dev
+          node-version: '24'
+      - name: Build candidate from public source
+        run: python3 scripts/build.py
+      - name: Test map adapter and marker rendering
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          # Fast-forward if possible, to avoid a merge commit.
-          if git push origin main:dev; then
-            exit 0
-          fi
-
-          echo "Cannot fast-forward dev. Merging main into dev."
-          git checkout dev
-          if ! git merge main -m 'chore: Merge branch `main` to `dev` [skip ci]'; then
-            echo "::error::Merge conflicts. Merge main into dev manually."
+          npm install --prefix .build-deps/node --no-save --ignore-scripts @napi-rs/canvas@0.1.100
+          NODE_PATH="$PWD/.build-deps/node/node_modules" node test_map.js
+      - name: Generate catalog from approved MPP and verify metadata
+        run: |
+          VERSION=$(python3 -c 'import json; print(json.load(open("release/approved.json"))["version"])')
+          python3 scripts/build.py --catalog-only "release/patches-$VERSION.mpp" --catalog-out build-output/approved-patches-list.json
+          python3 scripts/verify_release.py --candidate-catalog build-output/patches-list.json --approved-catalog build-output/approved-patches-list.json
+      - name: Publish exact approved bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(python3 -c 'import json; print(json.load(open("release/approved.json"))["version"])')
+          TAG="v$VERSION"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite the published artifact."
             exit 1
           fi
-          git push origin dev
+          gh release create "$TAG" "release/patches-$VERSION.mpp" release/SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "Aevryn Timey Patches $TAG" --notes-file release/RELEASE_NOTES.md
+      - name: Print remote source
+        run: |
+          echo "https://morphe.software/add-source?github=$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"

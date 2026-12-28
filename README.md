@@ -1,150 +1,56 @@
-# 👋🧩 Morphe Patches template
+# Aevryn Timey Patches
 
-Template repository for Morphe Patches.
+Independent patches for **Timey — Bus & Train Timetables**, compatible with Morphe. No modified APK is distributed.
 
-## ❓ About
-
-Patches for apps I like.
-
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
-
-### How to use these patches
-
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
-
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
-  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+<a href="https://morphe.software/add-source?github=CtrlasAltas/Timey-Bus-Train-Timetables&amp;name=Aevryn%20Timey%20Patches&amp;app=com.ntacticsoftware.rigapublictransport">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add Aevryn Timey Patches to Morphe" height="48">
 </a>
 
-## 🩹 Patches list
+## Supported app
 
-<!-- PATCHES_START -->
+| App | Supported version | Input |
+|---|---|---|
+| Timey | 4.4.3, version code 357 | ARM64-v8a XAPK |
 
-<!-- Do not modify this section by hand. The patch list is generated when release.yml creates a new release.
-     
-     This section shows one row for each app. The details of each patch are in PATCHES.md,
-     which is generated at the same time.
+Package: `com.ntacticsoftware.rigapublictransport`. Other versions are not supported.
 
-     If you wish to manually keep this list updated then remove the PATCHES_START and PATCHES_END 
-     comment blocks entirely. -->
+## Patches
 
-#### A list of your patches will automatically be shown here after your first patches release is created.
+| Patch | Default | Description |
+|---|---|---|
+| OpenFreeMap | On | Replace the embedded Google map view with bundled MapLibre and OpenFreeMap. Original transit badges display route numbers and type icons. Stops, selected stops and clusters are distinguished. |
+| Remove ads | On | Block ordinary banner, house/referral, native, interstitial and app-open advertising. Rewarded ads and purchase checks remain unchanged. |
 
-&nbsp;
+## Install
 
-## 🚀 Getting development started
+1. Install Morphe Manager from [morphe.software](https://morphe.software/).
+2. Add this repository as a remote source using the button above, or paste its GitHub URL in Morphe's **Sources** page. Alternatively, download the MPP from [Releases](https://github.com/CtrlasAltas/Timey-Bus-Train-Timetables/releases).
+3. Supply your own original matching Timey 4.4.3 ARM64 XAPK and choose the desired patches. Both are enabled by default.
+4. Back up favorites/settings and retain your own signing key for future updates.
 
-To start using this template, follow these steps:
+No third-party patch code, license-check bypass, premium unlock, original APK or private signing key is included. Original application authorization is unchanged; modified or re-signed apps can be rejected by the original app's integrity checks.
 
-1. [Setup](https://github.com/MorpheApp/morphe-documentation/blob/main/docs/morphe-development/README.md) your development environment.
-2. [Create a new repository using this template](https://github.com/new?template_name=morphe-patches-template&template_owner=MorpheApp). Select create a new repository, and **enable 'Include all branches'** 
-3. Enable "Allow GitHub Actions to create and approve pull requests" in your repo Settings > Actions > General > Workflow permissions
-4. Update the [build.gradle.kts](patches/build.gradle.kts) file (Specifically, the 
-   [group of the project](patches/build.gradle.kts#L1), and the [About](patches/build.gradle.kts#L6-L11))
-5. Update the [README.md](README.md) file to be specific of your repo, and update the links in the [issue templates](.github/ISSUE_TEMPLATE).
-6. Choose a name for your patches project. Keep in mind you must use a name that does not 
-   imply authorship by the Morphe open source project. If unsure, then simply name these
-   patches after yourself ("UserXYZ Morphe patches"). See the [NOTICE](NOTICE) for details. 
-7. (Optional): Add `patches-bundle.png` to the project if you want a custom icon to show in
-   Morphe Manager instead of your GitHub profile avatar.
-8. (Optional): Set `INCLUDE_APP_ICONS = True` in [generate_patches_readme.py](.github/scripts/generate_patches_readme.py) to show app icons in the generated patches list.
-9. (Optional): Sign your releases, so Morphe Manager refuses a release that was changed or swapped after you published it:
-   1. Run `./gradlew generateSigningKey`. It creates `morphe-signing.pub` and `morphe-signing.key`.
-   2. Commit `morphe-signing.pub`. Never commit `morphe-signing.key`, it is already ignored by git.
-   3. Add the content of `morphe-signing.key` as the `MORPHE_SIGNING_KEY` secret in your repo
-      Settings > Secrets and variables > Actions, then keep a backup of it somewhere safe and delete the file.
+## Maps
 
-   Every release is signed from then on. If you lose the key or it leaks, create a new one the same way;
-   users then have to confirm the new key in Morphe Manager before they get your next release.
+OpenFreeMap provides public map tiles using OpenStreetMap data and OpenMapTiles. See [OpenFreeMap](https://openfreemap.org/) and [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/). WebView/WebGL and internet access are required. No Google Cloud account or map billing key is used by this replacement view. Timey still provides the live transport, stop, timetable and route data; address lookup and routing outside the embedded view remain Timey's existing services. The original separate Google watermark may still be visible.
 
-10. Set up [AI issue triage](#-ai-issue-triage), or turn it off.
+Marker imagery is original and generated locally. Recognized transport types receive their own pictogram, while unknown types use a general transit glyph. Unsupported or failed icon renders safely fall back to circles. Selected stops have a gold outline, clusters show counts, and original route colors are retained.
 
-🎉 You are now ready to start creating patches!
+## Version and verification
 
-## 🧑‍💻 Dev usage
+The first public release is **v0.3.1**, tested by the maintainer on Android. Automated compilation, APK rebuild, archive integrity, catalog and marker adapter checks passed; see [verification.json](verification.json). Physical device testing was reported by the maintainer; results are not a guarantee of other devices or app versions.
 
-To develop and release your Patches using this template:
+The published binary is the exact approved MPP, not a separately rebuilt candidate. See the SHA-256 file in Releases. Public bundles currently do not have a publisher signature.
 
-- **Make all changes to the `dev` branch.**
-- For local development work build your patches using the gradle task `./gradlew buildAndroid` to generate the mpp file found in `patches/build/libs/patches-*.mpp`. Apply your patches locally using Morphe Desktop tool like any other patch bundle.
-- Always use [Semantic commit](https://kapeli.com/cheat_sheets/Semantic_Commits.docset/Contents/Resources/Documents/index) messages for commits. To keep it simple use only 3 commit message types: 
-  - `feat: Added a new feature`
-  - `fix: Some problem now fixed`
-  - `chore: Random change you do not want in the user facing changelog`
-- Commits of `fix:` and `feat:` will automatically generate new pre-releases and `chore:` will not create a new release.
-- Users can apply your dev branch releases by enabling `pre-release` in Morphe Manager patch sources.
-- When your dev branch is ready, and you want a stable release, merge dev branch to main (do not squash, and only merge).
-- **Always use semantic release (release.yml)**. Do not manually upload or create releases by hand
-  because many files must be updated and release.yml handles everything.
+## Development
 
-## 🤓 Tips
-- See the [patcher documentation](https://github.com/MorpheApp/morphe-patcher/blob/main/docs/1_patcher_intro.md) for more examples of creating patches and fingerprints.
-- Do not use AI to create new release scripts. The `release.yml` here already handles everything.
-  If you need something custom with your releases then modify the existing `release.yml`
-  and `.releaserc` instead of writing everything new from scratch.
-- Do not manually edit or manually commit any generated files such as: `patches-list.json`,
-  `patches-bundle.json`, `PATCHES.md`, `CHANGELOG.md`.  These files will be automatically updated by `release.yml`.
-- Do not force push any semantic release commits as that will break all future releases.
-  If you need to fix a broken release, it's always easiest to create a new release instead of 
-  fixing an existing release.
+- Requires Java 21 and Python 3; `python3 scripts/build.py` downloads SHA-256-pinned public dependencies and produces a candidate MPP plus a catalog in `build-output/`.
+- Run `node test_map.js` with `@napi-rs/canvas@0.1.100` installed for marker-art and map-adapter tests. Test original-app compatibility using your own XAPK and Morphe; do not commit an APK or private signing key.
+- GitHub Actions builds candidates on dev and pull requests. The release workflow checks a rebuilt candidate catalog against the actual approved MPP and the approval's source digest before publishing the exact approved artifact. It will not overwrite an existing version.
+- [release/approved.json](release/approved.json) records the artifact and source hashes for the tested release. For a new release, version the source, build and device-test the candidate, then regenerate the patch catalog and bundle metadata, stage a new approved artifact/checksum/notes, and push the approval to main. The release workflow runs automatically for new approvals.
 
+## License and credits
 
-## 🤖 AI issue triage
+The patch project is GPL-3.0; see [LICENSE](LICENSE). The Morphe template notice and the original template catalog generator copyright are retained. The bundled MapLibre distribution is under its BSD license; see [MAPLIBRE-LICENSE.txt](map-assets/MAPLIBRE-LICENSE.txt). Map credits include OpenFreeMap, OpenMapTiles and OpenStreetMap.
 
-The [Issue triage](.github/workflows/issue_triage.yml) GitHub Action uses a free [OpenRouter](https://openrouter.ai)
-AI model to help with new issues:
-
-- It rewrites titles that do not match the issue text, as `bug:`, `feat:` or `question:`.
-- It closes issues without enough information to act on, and asks the author for the missing details.
-  When the author then edits the issue or replies, it is checked again, and reopened if there is enough
-  information. This happens at most 2 times (`MAX_RECHECKS` in [triage.js](.github/scripts/issue-triage/triage.js)).
-  Issues with logs, screenshots or other attachments are never closed.
-
-### Setup
-
-1. Create an [OpenRouter](https://openrouter.ai) account, then create an [API key](https://openrouter.ai/settings/keys).
-2. In your repo, open Settings > Secrets and variables > Actions, and add the key as a **secret** named `OPENROUTER_API_KEY`.
-3. Check that issues are enabled in Settings > General > Features.
-
-Without the key, no issue is changed and each run only logs a warning. If you do not want AI triage, turn the
-action off in the Actions tab > Issue triage > "..." menu > Disable workflow.
-
-### Options
-
-All are optional repository **variables** (Settings > Secrets and variables > Actions > Variables):
-
-| Variable | Description |
-|---|---|
-| `OPENROUTER_MODEL` | The [model](https://openrouter.ai/models?q=free) to use. To add fallbacks, separate multiple models with commas. The default models are listed in `DEFAULT_MODELS` of [triage.js](.github/scripts/issue-triage/triage.js). |
-| `ISSUE_TRIAGE_MODE` | Set to `dry-run` to only show the planned changes in the summary of each run. The AI is still used. |
-| `ISSUE_TRIAGE_INCLUDE_MAINTAINERS` | Set to `true` to also triage issues of the repo owner, members and collaborators, which are skipped by default. Useful for testing. |
-
-To triage an issue again, such as after a failed run, use Actions > Issue triage > Run workflow.
-
-### Limits and privacy
-
-- OpenRouter [limits free models](https://openrouter.ai/docs/api/reference/limits) to 20 requests per minute and
-  50 per day, or 1000 per day after buying at least $10 of credits. An issue normally uses one request,
-  plus one for each time it is checked again. Failed requests are retried with the fallback models.
-- Free models come and go. If runs start to fail, set `OPENROUTER_MODEL` to another model.
-- The text of issues is sent to OpenRouter and to the provider of the model, which may log it or use it
-  for training. Your OpenRouter [privacy settings](https://openrouter.ai/settings/privacy) must allow the
-  providers of the free models.
-
-
-<!-- The patches end tag is intentionally placed here so the first release will clean up 
-     this readme of all developer instructions above. -->
-<!-- PATCHES_END -->
-
-### 🛠️ Building locally
-
-- Run `./gradlew buildAndroid`
-- The built patches .mpp file is found in `patches/build/libs/patches-*.mpp`
-- Patch the mpp file using [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop)
-  like any other patch bundle.
-
-See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
-
-## 📜 License
-
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+Aevryn Timey Patches is independent and is not affiliated with Timey, Morphe, OpenFreeMap or the transport operators.

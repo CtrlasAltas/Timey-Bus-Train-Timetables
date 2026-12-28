@@ -16,18 +16,17 @@ import kotlin.reflect.KType
 import kotlin.reflect.KVariance
 
 fun main(args: Array<String>) {
-    require(args.size == 1) { "Expected a patch bundle path." }
+    require(args.size == 2) { "Expected patch bundle and output JSON paths." }
     val patchBundle = File(args[0])
     val version = JarFile(patchBundle).use {
         it.manifest?.mainAttributes?.getValue("Version")
     } ?: error("Patch bundle has no Version in its manifest: $patchBundle")
 
-    generatePatchList(version, loadPatchesFromJar(setOf(patchBundle)))
+    generatePatchList(version, loadPatchesFromJar(setOf(patchBundle)), File(args[1]))
 }
 
 @Suppress("DEPRECATION")
-private fun generatePatchList(version: String, patches: Set<Patch>) {
-    val listJson = File("../patches-list.json")
+private fun generatePatchList(version: String, patches: Set<Patch>, listJson: File) {
 
     val patchesMap = patches.sortedBy { it.name }.map { patch ->
         JsonPatch(
@@ -81,12 +80,7 @@ private fun generatePatchList(version: String, patches: Set<Patch>) {
     val jsonObject = JsonObject()
     jsonObject.addProperty(
         "NOTE",
-        "Do NOT manually edit this file. This file is automatically updated when " +
-                "semantic release (release.yml) runs. Manually editing this file can break " +
-                "your releases and break third party tools that use this file. " +
-                "If you are not using semantic release, then on every release regenerate this file " +
-                "by running \"./gradlew generatePatchesList\" and commit patches-list.json with " +
-                "patches-bundle.json"
+        "Generated from the actual MPP by scripts/build.py. Do not edit by hand."
     )
     jsonObject.addProperty("version", version)
     jsonObject.add("patches", gson.toJsonTree(patchesMap))
