@@ -29,6 +29,13 @@ Supported input: **Timey 4.4.3 (version code 357), ARM64-v8a XAPK**. Other versi
 
 ## Install
 
+> [!IMPORTANT]
+> **Device-test compatibility**
+>
+> The maintainer reported that the working configuration also used a separate PairIP-related patch from **[Doom's Morphe Patches v1.25.0](https://github.com/vomw/morphe-patches)**. Our two patches were verified to build and rebuild the supported APK, but standalone operation on a physical device without the additional third-party patch has not been confirmed.
+>
+> That third-party patch is not included, maintained, or verified by this project.
+
 1. Install Morphe Manager from [morphe.software](https://morphe.software/).
 2. Add this repository as a remote source using the button above, or paste its GitHub URL in Morphe's **Sources** page. Alternatively, download the MPP from [Releases](https://github.com/CtrlasAltas/Timey-Bus-Train-Timetables/releases).
 3. Download the [original Timey app from APKPure](https://apkpure.net/timey-bus-train-timetables/com.ntacticsoftware.rigapublictransport). Select **4.4.3, version code 357, ARM64-v8a XAPK** (not a newer version). Use the untouched XAPK as input in Morphe and choose the desired patches. Both are enabled by default.
@@ -43,8 +50,6 @@ Supported input: **Timey 4.4.3 (version code 357), ARM64-v8a XAPK**. Other versi
 This hash identifies the exact XAPK used for the v0.3.1 validation. APKPure is a third-party download source; we do not host the original app. If its listing changes, select the supported version and check the file hash before proceeding. The original app does not need to be installed before patching.
 
 No third-party patch code, license-check bypass, premium unlock, original APK or private signing key is included. Original application authorization is unchanged; modified or re-signed apps can be rejected by the original app's integrity checks.
-
-**Device-test compatibility note:** The maintainer reported that the working configuration also used a separate PairIP-related patch from Doom's Morphe Patches v1.25.0. Our two patches were verified to build and rebuild the supported APK, but their standalone operation on a physical device without the additional third-party patch has not been confirmed. That third-party patch is not included, maintained, or verified by this project.
 
 ## Maps
 
